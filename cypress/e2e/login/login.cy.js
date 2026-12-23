@@ -1,12 +1,14 @@
 describe('Login tests', () => {
   before(() => {
-    cy.visit(Cypress.env('default_server'));
+    cy.visit(`${Cypress.expose('default_server')}/login`);
   });
 
-  it('displays two todo items by default', () => {
-    cy.get('.login').click();
-    cy.get('#email').type(Cypress.env('username'));
-    cy.get('#passwd').type(Cypress.env('password'));
-    cy.get('#SubmitLogin').click();
+  it('logs in with valid credentials', () => {
+    cy.env(['username', 'password']).then(({ username, password }) => {
+      cy.get('#username').type(username);
+      cy.get('#password').type(password);
+    });
+    cy.get('button[type="submit"]').click();
+    cy.get('#flash').should('contain', 'You logged into a secure area!');
   })
 })

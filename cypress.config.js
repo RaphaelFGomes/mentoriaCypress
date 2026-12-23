@@ -1,11 +1,17 @@
 const { defineConfig } = require("cypress");
 
 module.exports = defineConfig({
-  env: {
-    default_server: 'http://www.automationpractice.com',
-    username: 'carlosouzapsi@gmail.com',
-    password: '123456'
+  // Public values, read in the tests with Cypress.expose()
+  expose: {
+    default_server: 'https://the-internet.herokuapp.com'
   },
+  // Sensitive values, read in the tests with cy.env()
+  env: {
+    username: 'tomsmith',
+    password: 'SuperSecretPassword!'
+  },
+  // Electron is deprecated as a test browser since Cypress 16
+  defaultBrowser: 'chrome',
   retries: {
     runMode: 0,
     openMode: 0
